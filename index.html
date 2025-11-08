@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로컬 테크니컬 공간 최적화 엔지니어 | 공간의 기술적 매력도를 30% 높이세요</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            box-shadow: 0 2px 20px rgba(0, 122, 255, 0.08);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 2px 30px rgba(0, 122, 255, 0.12);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #007AFF;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #007AFF;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #007AFF;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 30px 120px;
+            text-align: center;
+            background: linear-gradient(135deg, #f8fbff 0%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 122, 255, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .highlight {
+            color: #007AFF;
+            position: relative;
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 50px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%);
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            box-shadow: 0 10px 40px rgba(0, 122, 255, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-right: 20px;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0, 122, 255, 0.4);
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            background: white;
+            color: #007AFF;
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            border: 2px solid #007AFF;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cta-secondary:hover {
+            background: #007AFF;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Section Common */
+        section {
+            padding: 100px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: #f8fbff;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 122, 255, 0.15);
+        }
+
+        .problem-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .problem-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .problem-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 50px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.7;
+            box-shadow: 0 10px 40px rgba(0, 122, 255, 0.3);
+        }
+
+        /* Solution Section */
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .solution-text h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #007AFF;
+        }
+
+        .solution-text p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .solution-image {
+            background: linear-gradient(135deg, #001a33 0%, #003d7a 100%);
+            height: 400px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 122, 255, 0.4);
+        }
+
+        .tech-visualization {
+            position: relative;
+            width: 250px;
+            height: 250px;
+        }
+
+        .signal-wave {
+            position: absolute;
+            border: 2px solid #007AFF;
+            border-radius: 50%;
+            opacity: 0;
+            animation: pulse 3s ease-out infinite;
+        }
+
+        .signal-wave:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 75px;
+            left: 75px;
+            animation-delay: 0s;
+        }
+
+        .signal-wave:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 50px;
+            left: 50px;
+            animation-delay: 0.5s;
+        }
+
+        .signal-wave:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            top: 25px;
+            left: 25px;
+            animation-delay: 1s;
+        }
+
+        .signal-wave:nth-child(4) {
+            width: 250px;
+            height: 250px;
+            top: 0;
+            left: 0;
+            animation-delay: 1.5s;
+        }
+
+        .tech-center {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #007AFF 0%, #00D4FF 100%);
+            border-radius: 50%;
+            top: 85px;
+            left: 85px;
+            box-shadow: 0 0 60px rgba(0, 212, 255, 0.9);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .tech-center::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            top: 15px;
+            left: 15px;
+            animation: innerPulse 2s ease-in-out infinite;
+        }
+
+        .grid-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 122, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 122, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        .data-points {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .data-point {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #00D4FF;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.8);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .data-point:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+        .data-point:nth-child(2) { top: 30%; left: 80%; animation-delay: 0.5s; }
+        .data-point:nth-child(3) { top: 60%; left: 25%; animation-delay: 1s; }
+        .data-point:nth-child(4) { top: 70%; left: 75%; animation-delay: 1.5s; }
+        .data-point:nth-child(5) { top: 85%; left: 50%; animation-delay: 2s; }
+
+        .frequency-bars {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+        }
+
+        .bar {
+            width: 4px;
+            background: linear-gradient(to top, #007AFF, #00D4FF);
+            border-radius: 2px;
+            animation: barPulse 1.5s ease-in-out infinite;
+        }
+
+        .bar:nth-child(1) { height: 30px; animation-delay: 0s; }
+        .bar:nth-child(2) { height: 50px; animation-delay: 0.1s; }
+        .bar:nth-child(3) { height: 40px; animation-delay: 0.2s; }
+        .bar:nth-child(4) { height: 60px; animation-delay: 0.3s; }
+        .bar:nth-child(5) { height: 35px; animation-delay: 0.4s; }
+        .bar:nth-child(6) { height: 55px; animation-delay: 0.5s; }
+        .bar:nth-child(7) { height: 45px; animation-delay: 0.6s; }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 60px rgba(0, 212, 255, 0.9);
+            }
+            50% {
+                box-shadow: 0 0 80px rgba(0, 212, 255, 1), 0 0 120px rgba(0, 122, 255, 0.6);
+            }
+        }
+
+        @keyframes innerPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(20px);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-20px) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes barPulse {
+            0%, 100% {
+                transform: scaleY(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scaleY(1.5);
+                opacity: 1;
+            }
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: linear-gradient(180deg, #007AFF 0%, #FFC700 100%);
+            transition: height 0.3s ease;
+        }
+
+        .benefit-card:hover::before {
+            height: 100%;
+        }
+
+        .benefit-card:hover {
+            border-color: #007AFF;
+            box-shadow: 0 10px 40px rgba(0, 122, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .benefit-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: #007AFF;
+            margin-bottom: 20px;
+        }
+
+        .benefit-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .benefit-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Trust Section */
+        .trust {
+            background: linear-gradient(135deg, #f8fbff 0%, #ffffff 100%);
+        }
+
+        .trust-content {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .trust-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .trust-item {
+            padding: 30px;
+            background: #f8fbff;
+            border-radius: 15px;
+            border-left: 4px solid #007AFF;
+        }
+
+        .trust-item h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #007AFF;
+        }
+
+        .trust-item p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* Pricing Section */
+        .pricing-table {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+        }
+
+        .pricing-header {
+            background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .pricing-header h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .pricing-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .pricing-body {
+            padding: 50px;
+        }
+
+        .pricing-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            padding: 25px 0;
+            border-bottom: 1px solid #f0f0f0;
+            align-items: center;
+        }
+
+        .pricing-row:last-child {
+            border-bottom: none;
+            background: #f8fbff;
+            margin: 20px -50px -50px;
+            padding: 25px 50px;
+            font-weight: 700;
+        }
+
+        .pricing-label {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .pricing-original {
+            color: #999;
+            text-decoration: line-through;
+            text-align: center;
+        }
+
+        .pricing-special {
+            color: #007AFF;
+            font-weight: 700;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .pricing-badge {
+            display: inline-block;
+            background: #FFC700;
+            color: #1a1a1a;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #007AFF 0%, #0051D5 100%);
+            color: white;
+            text-align: center;
+            border-radius: 30px;
+            padding: 80px 50px;
+            margin: 100px 30px;
+            box-shadow: 0 20px 60px rgba(0, 122, 255, 0.3);
+        }
+
+        .cta-section h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        .cta-button-white {
+            display: inline-block;
+            background: white;
+            color: #007AFF;
+            padding: 22px 60px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            margin-right: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button-white:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button-outline {
+            display: inline-block;
+            background: transparent;
+            color: white;
+            padding: 22px 60px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            border: 2px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button-outline:hover {
+            background: white;
+            color: #007AFF;
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        footer p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero .subtitle {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .solution-content {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .cta-section {
+                padding: 50px 30px;
+                margin: 50px 20px;
+            }
+
+            .cta-section h2 {
+                font-size: 28px;
+            }
+
+            .cta-primary, .cta-secondary {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .cta-button-white, .cta-button-outline {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">로컬 테크 최적화</div>
+            <ul class="nav-menu">
+                <li><a href="#problem">문제</a></li>
+                <li><a href="#solution">솔루션</a></li>
+                <li><a href="#benefits">혜택</a></li>
+                <li><a href="#trust">신뢰</a></li>
+                <li><a href="#pricing">가격</a></li>
+                <li><a href="#cta">신청</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero fade-in-up">
+        <div class="hero-content">
+            <h1>
+                끊기는 Wi-Fi와 혼잡한 음향이<br>
+                손님을 떠나게 만듭니다.<br>
+                전자공학 기반 <span class="highlight">정확한 진단</span>으로<br>
+                공간의 <span class="highlight">기술적 매력도</span>를 30% 높이세요.
+            </h1>
+            <p class="subtitle">
+                로컬 테크니컬 공간 최적화 엔지니어링,<br>
+                상권 경쟁력을 결정하는 '기술 환경'을 혁신합니다.
+            </p>
+            <a href="#cta" class="cta-primary">지금 바로 정밀 진단 신청하기</a>
+            <a href="#solution" class="cta-secondary">자세히 알아보기</a>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="problem">
+        <div class="scroll-animate">
+            <h2 class="section-title">우리 공간의 기술적 불편함이<br>재방문을 막고 있습니다</h2>
+            <p class="section-subtitle">
+                지역 상권 내 공연장, 카페, 공용 공간을 운영하는 당신. 가장 신경 쓰는 부분은 인테리어와 메뉴입니다.<br>
+                하지만, 고객이 실제로 느끼는 불편함은 <strong>'기술 환경'</strong>에 숨어있습니다.
+            </p>
+        </div>
+
+        <div class="problem-grid">
+            <div class="problem-card scroll-animate">
+                <div class="problem-icon">🎤</div>
+                <h3>공연장의 문제</h3>
+                <p>무선 마이크 끊김, 음향 시스템의 미세한 노이즈가 공연 품질을 떨어뜨립니다.</p>
+            </div>
+
+            <div class="problem-card scroll-animate">
+                <div class="problem-icon">📶</div>
+                <h3>카페/공용 공간의 문제</h3>
+                <p>테이블별 와이파이 속도 편차, 동시 접속 시 발생하는 통신 지연으로 고객 불만이 증가합니다.</p>
+            </div>
+
+            <div class="problem-card scroll-animate">
+                <div class="problem-icon">⚠️</div>
+                <h3>가장 큰 문제</h3>
+                <p>눈에 보이지 않는 전자기장 혼선, 주파수 간섭이 원인이며, 일반 인테리어 업체로는 해결할 수 없습니다.</p>
+            </div>
+        </div>
+
+        <div class="quote-box scroll-animate">
+            💡 "우리의 경쟁력은 공간의 아름다움뿐 아니라,<br>
+            고객이 머무는 동안 느끼는 '기술적 쾌적함'에서 나옵니다."
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution">
+        <div class="scroll-animate">
+            <h2 class="section-title">로컬 테크니컬 공간 최적화 엔지니어링</h2>
+            <p class="section-subtitle">
+                전자공학 전공 지식과 전문 장비를 활용하여,<br>
+                당신의 공간을 고객 만족도가 극대화되는 기술적 최적 공간으로 설계합니다.
+            </p>
+        </div>
+
+        <div class="solution-content">
+            <div class="solution-text scroll-animate">
+                <h3>🚀 핵심 가치 제안</h3>
+                <p>
+                    <strong>기술 기반의 정확성</strong>과 <strong>데이터 기반의 명확성</strong>을 공간 환경 개선에 도입합니다.
+                </p>
+                <p>
+                    단순히 장비를 교체하는 것이 아닌, 전문 측정 장비를 통해 무선 주파수, 전자기장, 음향 특성을 정밀 분석합니다.
+                </p>
+                <p style="background: #f8fbff; padding: 20px; border-radius: 10px; margin-top: 20px; border-left: 4px solid #007AFF;">
+                    ✅ <strong>최종 결과:</strong> 기술적 환경을 최적화하여 상권 내 차별화된 매력도를 확보해 드립니다.
+                </p>
+            </div>
+
+            <div class="solution-image scroll-animate">
+                <div class="grid-background"></div>
+                <div class="data-points">
+                    <div class="data-point"></div>
+                    <div class="data-point"></div>
+                    <div class="data-point"></div>
+                    <div class="data-point"></div>
+                    <div class="data-point"></div>
+                </div>
+                <div class="tech-visualization">
+                    <div class="signal-wave"></div>
+                    <div class="signal-wave"></div>
+                    <div class="signal-wave"></div>
+                    <div class="signal-wave"></div>
+                    <div class="tech-center"></div>
+                </div>
+                <div class="frequency-bars">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" style="background: #f8fbff;">
+        <div class="scroll-animate">
+            <h2 class="section-title">고객이 즉시 체감할 수 있는<br>3가지 확실한 변화</h2>
+            <p class="section-subtitle">
+                데이터 기반의 과학적 접근으로 가시적인 성과를 만들어냅니다.
+            </p>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit-card scroll-animate">
+                <div class="benefit-number">01</div>
+                <h3>📊 데이터 기반의 정밀 진단 보고서</h3>
+                <p>
+                    Wi-Fi 신호 강도, 음향 주파수 스펙트럼, 전자기장 간섭 등 모든 기술 데이터를 측정하고 
+                    <strong>히트맵(Heatmap)</strong> 형태로 시각화하여 문제의 원인을 눈으로 확인시켜 드립니다.
+                </p>
+            </div>
+
+            <div class="benefit-card scroll-animate">
+                <div class="benefit-number">02</div>
+                <h3>⚙️ 공간 맞춤형 기술 환경 재설계</h3>
+                <p>
+                    건물 구조, 자재, 가구 배치 등을 고려하여 <strong>최소 비용으로 최대 효과</strong>를 낼 수 있는 
+                    안테나 위치, 케이블링 경로, 장비 설정을 맞춤형으로 조정합니다.
+                </p>
+            </div>
+
+            <div class="benefit-card scroll-animate">
+                <div class="benefit-number">03</div>
+                <h3>📈 재방문율을 높이는 고객 경험 최적화</h3>
+                <p>
+                    공연 시 관객은 끊김 없는 음향을, 손님은 어느 좌석에서든 빠른 와이파이를 경험하게 됩니다. 
+                    <strong>'기술적 쾌적함'</strong>은 곧 <strong>'서비스 품질 향상'</strong>으로 직결됩니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section id="trust" class="trust">
+        <div class="scroll-animate">
+            <h2 class="section-title">검증된 기술력과 협력 체계</h2>
+            <p class="section-subtitle">
+                MVP 단계에서 이미 지역 내 파트너 기관과 협력하여 기술적 검증을 완료하고 있습니다.
+            </p>
+        </div>
+
+        <div class="trust-content scroll-animate">
+            <div class="trust-list">
+                <div class="trust-item">
+                    <h4>🔬 기술 검증</h4>
+                    <p>지역 테크노파크의 전자/통신 전문가 멘토링을 통해 진단 알고리즘의 정확도를 확보했습니다.</p>
+                </div>
+
+                <div class="trust-item">
+                    <h4>🤝 MVP 계획</h4>
+                    <p>지역 소상공인 협회와 연계하여 최초 10개 공간을 대상으로 베타 서비스를 진행하며 현장 피드백을 수집하고 있습니다.</p>
+                </div>
+
+                <div class="trust-item">
+                    <h4>💼 전략적 파트너</h4>
+                    <p>단순한 수리공이 아닌, 데이터를 기반으로 공간 가치를 높이는 전략적 파트너로 함께합니다.</p>
+                </div>
+            </div>
+
+            <div class="quote-box scroll-animate" style="margin-top: 40px;">
+                "로컬 테크니컬 공간 최적화 엔지니어는<br>
+                데이터를 기반으로 공간 가치를 높이는 전략적 파트너입니다."
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="scroll-animate">
+            <h2 class="section-title">상권 활성화를 위한<br>초기 베타 테스터 특별 제안</h2>
+            <p class="section-subtitle">
+                공간의 재방문율과 만족도 향상에 적극적인 의지가 있는 초기 파트너를 모집합니다.
+            </p>
+        </div>
+
+        <div class="pricing-table scroll-animate">
+            <div class="pricing-header">
+                <h3>선착순 10곳 한정 특별 혜택</h3>
+                <p>서비스 완성도 향상을 위한 베타 테스터를 모집합니다</p>
+            </div>
+
+            <div class="pricing-body">
+                <div class="pricing-row">
+                    <div class="pricing-label">정밀 진단 & 보고서</div>
+                    <div class="pricing-original">500,000원</div>
+                    <div class="pricing-special">무료 (100% 면제)</div>
+                </div>
+
+                <div class="pricing-row">
+                    <div class="pricing-label">기술 컨설팅 및 최적화 설계</div>
+                    <div class="pricing-original">1,000,000원</div>
+                    <div class="pricing-special">500,000원 (50% 할인)</div>
+                </div>
+
+                <div class="pricing-row">
+                    <div class="pricing-label">총 투자 비용</div>
+                    <div class="pricing-original">1,500,000원</div>
+                    <div class="pricing-special" style="font-size: 24px;">500,000원</div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <span class="pricing-badge">총 100만 원 할인 혜택</span>
+                    <p style="color: #666; margin-top: 20px; font-size: 14px;">
+                        * 하드웨어/장비 구매 비용 별도<br>
+                        * 베타 테스터 선정 시 우선 지원 및 사후 관리 제공
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="cta-section scroll-animate">
+        <h2>이제, 공간의 가장 은밀한 문제를 해결하고<br>경쟁 우위를 확보하세요!</h2>
+        <p>
+            당신의 공간이 겪는 기술적 문제는 더 이상 방치할 수 없는 경쟁력의 핵심입니다.<br>
+            지금 바로 진단 예약을 신청하고, 전자공학 기반의 정확하고 전문적인 솔루션을 경험하세요.
+        </p>
+        <a href="#" class="cta-button-white" onclick="handleCTA(event, 'apply')">지금 바로 정밀 진단 신청하기</a>
+        <a href="#" class="cta-button-outline" onclick="handleCTA(event, 'inquiry')">자세한 컨설팅 문의</a>
+        <p style="margin-top: 30px; font-size: 16px; opacity: 0.9;">
+            ⏰ 선착순 10곳 마감 임박 | 🔒 현재 7개 공간 상담 진행 중
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 로컬 테크니컬 공간 최적화 엔지니어. All rights reserved.</p>
+        <p style="margin-top: 10px;">전자공학 기반의 공간 혁신, 상권 경쟁력 강화를 위한 기술 파트너</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll animation observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with scroll-animate class
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // CTA button handler
+        function handleCTA(event, type) {
+            event.preventDefault();
+            
+            if (type === 'apply') {
+                alert('🎉 정밀 진단 신청이 접수되었습니다!\n\n담당자가 24시간 내에 연락드리겠습니다.\n\n📞 문의: contact@localtech.co.kr\n📱 카카오톡: @로컬테크최적화');
+            } else if (type === 'inquiry') {
+                alert('📞 상담 문의가 접수되었습니다!\n\n상세한 컨설팅을 위해 담당자가 연락드리겠습니다.\n\n이메일: inquiry@localtech.co.kr\n전화: 02-1234-5678');
+            }
+        }
+
+        // Add stagger animation to cards
+        const cards = document.querySelectorAll('.problem-card, .benefit-card');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', function() {
+            const hero = document.querySelector('.hero');
+            const scrolled = window.pageYOffset;
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // Counter animation for pricing
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value.toLocaleString() + '원';
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Trigger counter animation when pricing section is visible
+        const pricingObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const specialPrices = entry.target.querySelectorAll('.pricing-special');
+                    specialPrices.forEach(price => {
+                        if (price.textContent.includes('500,000원')) {
+                            const tempText = price.textContent;
+                            price.textContent = '0원';
+                            setTimeout(() => {
+                                animateValue(price, 0, 500000, 1500);
+                            }, 300);
+                        }
+                    });
+                    pricingObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const pricingSection = document.querySelector('.pricing-table');
+        if (pricingSection) {
+            pricingObserver.observe(pricingSection);
+        }
+    </script>
+</body>
+</html>
